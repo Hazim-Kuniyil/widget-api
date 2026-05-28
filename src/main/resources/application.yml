@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: widget-api
+  datasource:
+    url: jdbc:postgresql://localhost:5434/widgets
+    username: app
+    password: app
+  jpa:
+    hibernate:
+      ddl-auto: validate      # Flyway owns the schema, not Hibernate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: widget-api
+      auto-offset-reset: earliest
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info   # /actuator/health = your readiness probe later

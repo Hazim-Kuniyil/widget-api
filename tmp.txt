@@ -1,0 +1,34 @@
+                  ┌─────────────────────────────────────────────┐
+                  │ WidgetApiApplication                         │
+                  │   boot + configure, NO logic                 │
+                  └─────────────────────────────────────────────┘
+                                       │
+   ┌───────────────┐                   │ component scan
+   │ WidgetRequest │ ← shape of HTTP   │
+   │  (DTO/record) │   request body    ▼
+   └───────────────┘     ┌──────────────────────────────┐
+            ▲            │ WidgetController              │  ← HTTP envelope only
+            └────────────│  translate + delegate         │
+                         └──────────────────────────────┘
+                                       │ plain values / domain types
+                                       ▼
+                         ┌──────────────────────────────┐
+                         │ WidgetService                 │  ← rules, orchestration,
+                         │  decides WHAT happens         │     transactions, side effects
+                         └──────────────────────────────┘
+                                       │ entities, ids
+                                       ▼
+                         ┌──────────────────────────────┐
+                         │ WidgetRepository              │  ← SQL surface only
+                         │  finders, mutators            │
+                         └──────────────────────────────┘
+                                       │ rows ↔ objects
+                                       ▼
+                         ┌──────────────────────────────┐
+                         │ Widget (entity)               │  ← shape of one row,
+                         │  fields + mapping metadata    │     no I/O, no logic
+                         └──────────────────────────────┘
+                                       │
+                                       ▼
+                                  Postgres table
+                              (schema owned by Flyway)
